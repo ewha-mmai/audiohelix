@@ -884,20 +884,20 @@ section[id] {
     <h3 class="benchmark-heading">TraceAV-Bench</h3>
     <p class="benchmark-intro">Blue indicates gold evidence, green indicates AudioHelix retrieval, and coral indicates NaiveRAG retrieval.</p>
 
-    <article class="comparison-card" data-answers="video324">
-      <span class="benchmark-tag">TraceAV-Bench · video324</span>
-      <h4>Cleaning sediment from a washing-machine drum</h4>
-      <p class="comparison-question">Considering his earlier complaints about scale damage and modern sealed drums, what specific ongoing cleaning procedure does the presenter ultimately recommend to clear sediment and grime from between the inner and outer drum after reassembly?</p>
-      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video324.mp3"></audio></div>
-      <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video324.png" alt="Gold evidence and retrieval comparison for TraceAV video324"></div>
-    </article>
-
     <article class="comparison-card" data-answers="video84">
       <span class="benchmark-tag">TraceAV-Bench · video84</span>
       <h4>Background audio in Airbus Skyways segments</h4>
       <p class="comparison-question">Across the Airbus Skyways drone-related segments, how does the background audio evolve from the initial technical test to the later urban air-mobility and epilogue shots?</p>
       <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video84.mp3"></audio></div>
       <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video84.png" alt="Gold evidence and retrieval comparison for TraceAV video84"></div>
+    </article>
+
+    <article class="comparison-card" data-answers="video324">
+      <span class="benchmark-tag">TraceAV-Bench · video324</span>
+      <h4>Cleaning sediment from a washing-machine drum</h4>
+      <p class="comparison-question">Considering his earlier complaints about scale damage and modern sealed drums, what specific ongoing cleaning procedure does the presenter ultimately recommend to clear sediment and grime from between the inner and outer drum after reassembly?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video324.mp3"></audio></div>
+      <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video324.png" alt="Gold evidence and retrieval comparison for TraceAV video324"></div>
     </article>
 
     <article class="comparison-card" data-answers="video448">
@@ -922,18 +922,6 @@ section[id] {
       while pink indicates those retrieved by NaiveRAG.
       Click on each chunk to view its caption and transcription.
   </p>
-    <article class="comparison-card" data-answers="7db57216">
-      <span class="benchmark-tag">MMAU-Pro · 7db57216</span>
-      <h4>Instrument at the beginning</h4>
-      <p class="comparison-question">Which instrument primarily plays at the beginning of this piece?</p>
-      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/mmau/7db57216.mp3"></audio></div>
-      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/mmau/7db57216.png" alt="Retrieval timeline for MMAU-Pro 7db57216"></div>
-      <div class="evidence-card" data-chunks="7db57216">
-        <b>Retrieved textual information</b>
-        <details class="chunk-details"><summary>C00 · 00:00–00:30 · AudioHelix-only</summary><p><b>Caption.</b> A soft, melodic piano piece plays in the background, accompanied by the sound of rain and a gentle, soothing voice singing in Chinese.</p><p class="transcription"><b>Transcription.</b> 他们说体检我你沉默上写着秋意泛着对错我不懂得你情深似海你</p></details>
-      </div>
-    </article>
-
     <article class="comparison-card" data-answers="469066a5">
       <span class="benchmark-tag">MMAU-Pro · 469066a5</span>
       <h4>Court-sport sound count</h4>
@@ -943,6 +931,18 @@ section[id] {
       <div class="evidence-card" data-chunks="469066a5">
         <b>Retrieved textual information</b>
         <details class="chunk-details"><summary>C15 · 07:30–08:00 · AudioHelix-only</summary><p><b>Caption.</b> A basketball bounces repeatedly, followed by a loud crash and shattering sound.</p><p class="transcription"><b>Transcription.</b> No speech.</p></details>
+      </div>
+    </article>
+
+    <article class="comparison-card" data-answers="7db57216">
+      <span class="benchmark-tag">MMAU-Pro · 7db57216</span>
+      <h4>Instrument at the beginning</h4>
+      <p class="comparison-question">Which instrument primarily plays at the beginning of this piece?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/mmau/7db57216.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/mmau/7db57216.png" alt="Retrieval timeline for MMAU-Pro 7db57216"></div>
+      <div class="evidence-card" data-chunks="7db57216">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C00 · 00:00–00:30 · AudioHelix-only</summary><p><b>Caption.</b> A soft, melodic piano piece plays in the background, accompanied by the sound of rain and a gentle, soothing voice singing in Chinese.</p><p class="transcription"><b>Transcription.</b> 他们说体检我你沉默上写着秋意泛着对错我不懂得你情深似海你</p></details>
       </div>
     </article>
 
@@ -1175,6 +1175,7 @@ section[id] {
     }
     traceCards.sort(function (left, right) {
       function rank(card) {
+        if (card.dataset.answers === "video84") return -1;
         var result = answers[card.dataset.answers];
         if (result.audiohelix.correct && !result.naiverag.correct) return 0;
         if (!result.audiohelix.correct && !result.naiverag.correct) return 1;
