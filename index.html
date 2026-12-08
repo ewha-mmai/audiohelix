@@ -109,7 +109,7 @@ a:hover { text-decoration: underline; }
   color: var(--text);
   transition: background .15s, border-color .15s;
 }
-.btn:hover { background: var(--bg-alt); border-color: #ccc; text-decoration: none; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none; }
 .btn svg { width: 16px; height: 16px; }
 .btn .ai { font-size: 18px; }
 
@@ -385,10 +385,293 @@ footer a { color: var(--text-dim); }
   font-size: 11px; font-weight: 700; color: var(--accent);
   white-space: nowrap;
 }
+
+/* Benchmark retrieval comparisons */
+.benchmark-heading {
+  margin: 58px 0 8px;
+  font-size: 21px;
+  text-align: center;
+}
+.benchmark-intro {
+  max-width: 850px;
+  text-align: center;
+  color: var(--text-dim);
+  margin: 0 auto 24px;
+}
+.comparison-card {
+  margin: 24px 0 36px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.comparison-card h4 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+.comparison-card h4 { display: none; }
+.benchmark-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.comparison-question {
+  max-width: none;
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.comparison-visuals {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 18px;
+}
+.comparison-visual {
+  min-width: 0;
+}
+.comparison-visual span {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.comparison-visual img,
+.comparison-overview img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.comparison-visual a {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.comparison-overview {
+  position: relative;
+  margin: 0 0 18px;
+  aspect-ratio: auto;
+  height: auto;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.comparison-overview img {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  object-fit: initial;
+}
+.sync-playhead {
+  position: absolute;
+  z-index: 2;
+  top: 16%;
+  bottom: 16%;
+  width: 2px;
+  background: var(--accent2);
+  box-shadow: 0 0 5px rgba(168,85,247,.65);
+  pointer-events: none;
+}
+.traceav-overview .sync-playhead {
+  top: 1%;
+  bottom: 1%;
+}
+.evidence-card {
+  max-width: none;
+  margin: 0;
+  padding: 15px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 7px 7px 0;
+  background: var(--bg-alt);
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.evidence-card b { color: var(--text); }
+.answer-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.model-answer {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-alt);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.model-answer-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font: 700 11px var(--mono);
+  color: var(--text-dim);
+}
+.answer-status {
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+.answer-status.correct { background: #dcfce7; color: #15803d; }
+.answer-status.incorrect { background: #ffe4e6; color: #be123c; }
+.model-answer p { max-width: none; margin: 0; color: var(--text); }
+.answer-options {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-alt);
+}
+.answer-options summary {
+  cursor: pointer;
+  color: var(--text);
+  font: 700 11px var(--mono);
+}
+.answer-choice-list { display: grid; gap: 8px; margin-top: 10px; }
+.answer-choice { max-width: none; margin: 0; color: var(--text-dim); font-size: 13px; line-height: 1.5; }
+.answer-choice b { color: var(--accent); }
+.chunk-details { margin-top: 10px; }
+.chunk-details summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid #c7c5f7;
+  border-radius: 6px;
+  color: var(--accent);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.chunk-details[open] summary { margin-bottom: 10px; background: #eeedff; }
+.chunk-details p { max-width: none; margin: 7px 0; }
+.chunk-details .transcription { color: #4b5563; }
+.chunk-selector {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+  padding-bottom: 2px;
+}
+.chunk-selector button {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #c7c5f7;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-dim);
+  cursor: pointer;
+  font: 700 11px var(--mono);
+}
+.chunk-selector button.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chunk-text-panel { max-width: none; }
+.chunk-text-panel p { max-width: none; margin: 7px 0; }
+.comparison-carousel {
+  position: relative;
+  overflow: hidden;
+  margin: 24px 0 36px;
+}
+.carousel-track {
+  display: block;
+}
+.carousel-track .comparison-card {
+  display: none;
+  margin: 0;
+  min-width: 0;
+}
+.carousel-track .comparison-card.is-open { display: block; }
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.carousel-nav,
+.carousel-dot {
+  border: 0;
+  cursor: pointer;
+}
+.carousel-nav {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  color: var(--text-dim);
+  font-size: 21px;
+  line-height: 1;
+}
+.carousel-nav:hover { background: var(--accent); color: #fff; }
+.carousel-dots { display: flex; align-items: center; gap: 7px; }
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: #d2d2d2;
+}
+.carousel-dot.is-active { width: 22px; border-radius: 5px; background: var(--accent); }
+.comparison-card .comparison-visuals,
+.comparison-card .comparison-overview { display: none; }
+.comparison-card.is-open .comparison-visuals { display: grid; }
+.comparison-card.is-open .comparison-overview { display: block; }
 @media (max-width: 700px) {
   .qa-options { grid-template-columns: 1fr; }
+  .comparison-card { padding: 16px; }
+  .comparison-visuals { grid-template-columns: 1fr; }
+  .comparison-overview { aspect-ratio: auto; }
+  .answer-card { grid-template-columns: 1fr; }
+  .carousel-controls { margin-top: 12px; }
 }
 .bottom-space { height: 350px; }
+
+/* Section navigation */
+.section-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 22px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.section-nav a {
+    color: var(--accent);
+    transition: color .15s;
+}
+
+.section-nav a:hover {
+    color: var(--accent2);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.section-nav span {
+    color: var(--border);
+    font-weight: 400;
+}
+
+section[id] {
+    scroll-margin-top: 24px;
+}
 </style>
 </head>
 <body>
@@ -404,25 +687,42 @@ footer a { color: var(--text-dim); }
     </div>
     <div class="affil">Division of Artificial Intelligence &amp; Software, Ewha Womans University</div>
     <div class="note"><span class="eq">*</span> Equal contribution&ensp;·&ensp;<sup>&dagger;</sup> Corresponding author</div>
+    <div class="btn-row">
+      <a class="btn" href="https://arxiv.org/abs/2610.41390" target="_blank" rel="noopener noreferrer">
+        <i class="ai ai-arxiv" aria-hidden="true"></i>
+        Paper
+      </a>
+      <a class="btn" href="https://github.com/ewha-mmai/audiohelix" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.15c-3.18.69-3.85-1.35-3.85-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17A10.9 10.9 0 0 1 12 5.1c.97 0 1.95.13 2.86.39 2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.36-5.23 5.65.41.35.78 1.03.78 2.08v3.08c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .6Z"/></svg>
+        Code
+      </a>
+    </div>
+    <nav class="section-nav" aria-label="Page navigation">
+      <a href="#abstract">Abstract</a>
+      <span>/</span>
+      <a href="#overall-qa">QA Examples</a>
+      <span>/</span>
+      <a href="#retrieval-comparison">Retrieval Comparisons</a>
+  </nav>
   </div>
 </header>
 
 <hr class="sep">
 
-<section>
+<section id="abstract">
   <div class="container">
     <h2>Abstract</h2>
     <p class="abstract-text">
-      Large audio language models (LALMs) struggle with long-form audio understanding, as processing entire recordings makes it difficult to focus on query-relevant content distributed across distant segments while incurring substantial computational cost. We introduce <b>AUDIOHELIX</b>, a hierarchical DualGraph retrieval-augmented generation (RAG) framework. Unlike existing unimodal or non-graph RAG approaches, AUDIOHELIX constructs a multimodal DualGraph, that connects related textual and acoustic evidence across temporally distant segments for multi-hop reasoning. Extensive experiments on TraceAV-Bench, MMAU-Pro, and AudioMarathon demonstrate that AUDIOHELIX consistently outperforms full-audio with substantially lower inference-time computational cost.
+      Large audio language models (LALMs) struggle with long-form audio reasoning, as processing entire recordings often limits to capture query-relevant content distributed across distant segments while incurring substantial computational cost. We introduce <b>AudioHelix</b>, a hierarchical <b>DualGraph</b> framework tailored for LALMs' retrieval-augmented generation (RAG) systems. Unlike existing text-only or non-graph RAG approaches, <b>AudioHelix</b> connects related textual and acoustic evidence across temporally distant segments for multi-hop reasoning. Extensive experiments on TraceAV-Bench, MMAU-Pro, and AudioMarathon demonstrate that <b>AudioHelix</b> consistently outperforms full-audio processing and existing RAG methods.
     </p>
   </div>
 </section>
 
 <hr class="sep">
 
-<section>
+<section id="overall-qa">
   <div class="container-wide">
-    <h2>Qualitative Examples</h2>
+    <h2>QA Examples</h2>
     <p class="centered spec-caption" style="color:var(--text-dim);">
       Mel spectrogram of the full original audio. Blue bands are gold evidence; green ticks are AudioHelix's retrieved 5&nbsp;s units.<br>Play the audio or click the spectrogram to seek.
     </p>
@@ -430,7 +730,7 @@ footer a { color: var(--text-dim); }
     <div class="retrieval-example">
       <h3 class="example-label">video300</h3>
       <div class="spectro-wrap" data-video="video300" data-left="0.11" data-right="0.997" data-top="0.03" data-bottom="0.85" data-duration="2007.4135">
-        <img src="static/images/video300_mel_web.png" alt="Mel spectrogram of video300 with gold evidence (blue) and AudioHelix's retrieved 5s units (green)">
+        <img loading="lazy" decoding="async" src="static/images/video300_mel_web.png" alt="Mel spectrogram of video300 with gold evidence (blue) and AudioHelix's retrieved 5s units (green)">
         <div class="playhead"></div>
       </div>
       <div class="spectro-legend">
@@ -439,7 +739,7 @@ footer a { color: var(--text-dim); }
       </div>
       <div class="audio-row">
         <span class="audio-label">ORIGINAL AUDIO</span>
-        <audio controls preload="metadata" src="static/audio/video300_original.mp3"></audio>
+        <audio controls preload="none" src="static/audio/video300_original.mp3"></audio>
       </div>
       <div class="qa-card">
         <span class="qa-tag">Query</span>
@@ -479,7 +779,7 @@ footer a { color: var(--text-dim); }
     <div class="retrieval-example">
       <h3 class="example-label">video339</h3>
       <div class="spectro-wrap" data-video="video339" data-left="0.11" data-right="0.997" data-top="0.03" data-bottom="0.85" data-duration="1838.2135">
-        <img src="static/images/video339_mel_web.png" alt="Mel spectrogram of video339 with gold evidence (blue) and AudioHelix's retrieved 5s units (green)">
+        <img loading="lazy" decoding="async" src="static/images/video339_mel_web.png" alt="Mel spectrogram of video339 with gold evidence (blue) and AudioHelix's retrieved 5s units (green)">
         <div class="playhead"></div>
       </div>
       <div class="spectro-legend">
@@ -488,7 +788,7 @@ footer a { color: var(--text-dim); }
       </div>
       <div class="audio-row">
         <span class="audio-label">ORIGINAL AUDIO</span>
-        <audio controls preload="metadata" src="static/audio/video339_original.mp3"></audio>
+        <audio controls preload="none" src="static/audio/video339_original.mp3"></audio>
       </div>
       <div class="qa-card">
         <span class="qa-tag">Query</span>
@@ -528,7 +828,7 @@ footer a { color: var(--text-dim); }
     <div class="retrieval-example">
       <h3 class="example-label">video364</h3>
       <div class="spectro-wrap" data-video="video364" data-left="0.11" data-right="0.997" data-top="0.03" data-bottom="0.85" data-duration="2664.0535">
-        <img src="static/images/video364_mel_web.png" alt="Mel spectrogram of video364 with gold evidence (blue) and AudioHelix's retrieved 5s units (green)">
+        <img loading="lazy" decoding="async" src="static/images/video364_mel_web.png" alt="Mel spectrogram of video364 with gold evidence (blue) and AudioHelix's retrieved 5s units (green)">
         <div class="playhead"></div>
       </div>
       <div class="spectro-legend">
@@ -537,7 +837,7 @@ footer a { color: var(--text-dim); }
       </div>
       <div class="audio-row">
         <span class="audio-label">ORIGINAL AUDIO</span>
-        <audio controls preload="metadata" src="static/audio/video364_original.mp3"></audio>
+        <audio controls preload="none" src="static/audio/video364_original.mp3"></audio>
       </div>
       <div class="qa-card">
         <span class="qa-tag">Query</span>
@@ -574,9 +874,141 @@ footer a { color: var(--text-dim); }
   </div>
 </section>
 
+<hr class="sep">
+
+<section id="retrieval-comparison">
+  <div class="container-wide">
+    <h2>Retrieval Comparisons</h2>
+    <p class="benchmark-intro">Each figure contrasts AudioHelix retrieval with NaiveRAG over the full recording. The accompanying evidence cards surface the textual cue that supports the answer.</p>
+
+    <h3 class="benchmark-heading">TraceAV-Bench</h3>
+    <p class="benchmark-intro">Blue indicates gold evidence, green indicates AudioHelix retrieval, and coral indicates NaiveRAG retrieval.</p>
+
+    <article class="comparison-card" data-answers="video324">
+      <span class="benchmark-tag">TraceAV-Bench · video324</span>
+      <h4>Cleaning sediment from a washing-machine drum</h4>
+      <p class="comparison-question">Considering his earlier complaints about scale damage and modern sealed drums, what specific ongoing cleaning procedure does the presenter ultimately recommend to clear sediment and grime from between the inner and outer drum after reassembly?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video324.mp3"></audio></div>
+      <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video324.png" alt="Gold evidence and retrieval comparison for TraceAV video324"></div>
+    </article>
+
+    <article class="comparison-card" data-answers="video84">
+      <span class="benchmark-tag">TraceAV-Bench · video84</span>
+      <h4>Background audio in Airbus Skyways segments</h4>
+      <p class="comparison-question">Across the Airbus Skyways drone-related segments, how does the background audio evolve from the initial technical test to the later urban air-mobility and epilogue shots?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video84.mp3"></audio></div>
+      <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video84.png" alt="Gold evidence and retrieval comparison for TraceAV video84"></div>
+    </article>
+
+    <article class="comparison-card" data-answers="video448">
+      <span class="benchmark-tag">TraceAV-Bench · video448</span>
+      <h4>Background music across a Bali travel sequence</h4>
+      <p class="comparison-question">Across the sequence from the rice terraces, through the Luwak coffee plantation, to the later tasting and Lake Bratan temple segment, how does the overall background music mood and style evolve?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video448.mp3"></audio></div>
+      <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video448.png" alt="Gold evidence and retrieval comparison for TraceAV video448"></div>
+    </article>
+
+    <article class="comparison-card" data-answers="video542">
+      <span class="benchmark-tag">TraceAV-Bench · video542</span>
+      <h4>Preparing twine for a wreath form</h4>
+      <p class="comparison-question">When the creator starts the cotton twine wreath-form project after finishing the gold wire basket, how is the twine specifically measured and prepared before weaving it onto the wreath frame, and how does this differ from the earlier basket wrapping?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/traceav/video542.mp3"></audio></div>
+      <div class="comparison-overview traceav-overview"><img data-src="static/images/qualitative_clean/traceav/video542.png" alt="Gold evidence and retrieval comparison for TraceAV video542"></div>
+    </article>
+
+    <h3 class="benchmark-heading">MMAU-Pro</h3>
+    <p class="benchmark-intro">
+      Green indicates segments retrieved by AudioHelix,
+      while pink indicates those retrieved by NaiveRAG.
+      Click on each chunk to view its caption and transcription.
+  </p>
+    <article class="comparison-card" data-answers="7db57216">
+      <span class="benchmark-tag">MMAU-Pro · 7db57216</span>
+      <h4>Instrument at the beginning</h4>
+      <p class="comparison-question">Which instrument primarily plays at the beginning of this piece?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/mmau/7db57216.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/mmau/7db57216.png" alt="Retrieval timeline for MMAU-Pro 7db57216"></div>
+      <div class="evidence-card" data-chunks="7db57216">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C00 · 00:00–00:30 · AudioHelix-only</summary><p><b>Caption.</b> A soft, melodic piano piece plays in the background, accompanied by the sound of rain and a gentle, soothing voice singing in Chinese.</p><p class="transcription"><b>Transcription.</b> 他们说体检我你沉默上写着秋意泛着对错我不懂得你情深似海你</p></details>
+      </div>
+    </article>
+
+    <article class="comparison-card" data-answers="469066a5">
+      <span class="benchmark-tag">MMAU-Pro · 469066a5</span>
+      <h4>Court-sport sound count</h4>
+      <p class="comparison-question">How many different sounds often heard on a game court or field are found in the audio?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/mmau/469066a5.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/mmau/469066a5.png" alt="Retrieval timeline for MMAU-Pro 469066a5"></div>
+      <div class="evidence-card" data-chunks="469066a5">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C15 · 07:30–08:00 · AudioHelix-only</summary><p><b>Caption.</b> A basketball bounces repeatedly, followed by a loud crash and shattering sound.</p><p class="transcription"><b>Transcription.</b> No speech.</p></details>
+      </div>
+    </article>
+
+    <article class="comparison-card" data-answers="9cfb20d6">
+      <span class="benchmark-tag">MMAU-Pro · 9cfb20d6</span>
+      <h4>Primary accompanying instrument</h4>
+      <p class="comparison-question">In this song, aside from the vocals, what is the primary accompanying instrument?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/mmau/9cfb20d6.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/mmau/9cfb20d6.png" alt="Retrieval timeline for MMAU-Pro 9cfb20d6"></div>
+      <div class="evidence-card" data-chunks="9cfb20d6">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C06 · 03:00–03:07 · AudioHelix-only</summary><p><b>Caption.</b> A melodic piano piece is played, accompanied by a gentle bell sound.</p><p class="transcription"><b>Transcription.</b> No speech.</p></details>
+      </div>
+    </article>
+
+    <h3 class="benchmark-heading">AudioMarathon</h3>
+    <p class="benchmark-intro">
+      Green indicates segments retrieved by AudioHelix,
+      while pink indicates those retrieved by NaiveRAG.
+      Click on each chunk to view its caption and transcription.
+  </p>
+    <article class="comparison-card" data-answers="race-0648">
+      <span class="benchmark-tag">AudioMarathon · RACE · race-0648</span>
+      <h4>Closing recollection of a father</h4>
+      <p class="comparison-question">From the last parts (para7–11), what can we infer?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/audiomarathon/race-0648.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/audiomarathon/race-0648.png" alt="Retrieval timeline for AudioMarathon race-0648"></div>
+      <div class="evidence-card" data-chunks="race-0648">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C04 · 02:00–02:30 · shared</summary><p><b>Caption.</b> A male voice speaks in English about his childhood memories of spending time with his father at a trucker's paradise, mentioning the presence of quarters, games, and the father's love.</p><p class="transcription"><b>Transcription.</b> “… the quarters and the games were fun but easily forgotten. It was the presence of my father that was most treasured …”</p></details>
+        <details class="chunk-details"><summary>C06 · 03:00–03:30 · AudioHelix-only</summary><p><b>Caption.</b> A teenager recounts a cherished memory of spending time alone with a man who introduced him affectionately as “my boy,” describing it as one of the best days of their life, despite the man never explicitly stating his love.</p><p class="transcription"><b>Transcription.</b> “… he laughed and repeatedly introduced me as my boy … it was one of the best days of my life although he had never told me that he loved me …”</p></details>
+        <details class="chunk-details"><summary>C07 · 03:30–03:50 · shared</summary><p><b>Caption.</b> A female voice speaks in English with a neutral tone, discussing memories and the importance of a father's love.</p><p class="transcription"><b>Transcription.</b> “... there is still time, still space, still a need for even the smallest bit of evidence of a father's love, my boy.”</p></details>
+      </div>
+    </article>
+
+    <article class="comparison-card" data-answers="tau-0258">
+      <span class="benchmark-tag">AudioMarathon · TAU · tau-0258</span>
+      <h4>Underground metro versus tram</h4>
+      <p class="comparison-question">What type of acoustic scene is represented in this audio segment?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/audiomarathon/tau-0258.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/audiomarathon/tau-0258.png" alt="Retrieval timeline for AudioMarathon tau-0258"></div>
+      <div class="evidence-card" data-chunks="tau-0258">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C03 · 01:30–02:00 · AudioHelix-only</summary><p><b>Caption.</b> A subway train is moving, with the sound of wheels on tracks and faint conversations in the background.</p><p class="transcription"><b>Transcription.</b> No speech.</p></details>
+        <details class="chunk-details"><summary>C05 · 02:30–03:00 · AudioHelix-only</summary><p><b>Caption.</b> A subway train is moving, and birds are chirping.</p><p class="transcription"><b>Transcription.</b> No speech.</p></details>
+      </div>
+    </article>
+
+    <article class="comparison-card" data-answers="gtzan-0119">
+      <span class="benchmark-tag">AudioMarathon · GTZAN · gtzan-0119</span>
+      <h4>Music genre classification</h4>
+      <p class="comparison-question">What music genre is represented in this audio segment?</p>
+      <div class="audio-row"><span class="audio-label">ORIGINAL AUDIO</span><audio controls preload="none" src="static/audio/qualitative/audiomarathon/gtzan-0119.mp3"></audio></div>
+      <div class="comparison-overview"><img data-src="static/images/qualitative_clean/audiomarathon/gtzan-0119.png" alt="Retrieval timeline for AudioMarathon gtzan-0119"></div>
+      <div class="evidence-card" data-chunks="gtzan-0119">
+        <b>Retrieved textual information</b>
+        <details class="chunk-details"><summary>C04 · 02:00–02:30 · shared</summary><p><b>Caption.</b> A funky, upbeat instrumental track with a prominent bassline and guitar riffs, featuring a male vocalist singing in English.</p><p class="transcription"><b>Transcription.</b> No speech.</p></details>
+        <details class="chunk-details"><summary>C06 · 03:00–03:30 · AudioHelix-only</summary><p><b>Caption.</b> A male singer performs a rock song with a crowd cheering, accompanied by a band playing guitar and drums.</p><p class="transcription"><b>Transcription.</b> “Gotta be fine, my name is so rare, my mother says you don't get it, she won't, and I'm fighting on my side, and I'm not gonna lose out this time …”</p></details>
+        <details class="chunk-details"><summary>C07 · 03:30–04:00 · AudioHelix-only</summary><p><b>Caption.</b> A male singer performs a soulful ballad with a soft guitar accompaniment, conveying deep emotional content.</p><p class="transcription"><b>Transcription.</b> “So much left to say, but the meaning slips away. And how can I show you to see it through my eyes …”</p></details>
+      </div>
+    </article>
+  </div>
+</section>
+
 <div class="bottom-space" aria-hidden="true"></div>
 
-</body>
 <script>
 /* ---- Spectrogram <-> audio playhead sync (one per .retrieval-example) ---- */
 (function(){
@@ -609,10 +1041,337 @@ footer a { color: var(--text-dim); }
       var t = ((xFrac - geom.left) / (geom.right - geom.left)) * geom.duration;
       if (t >= 0 && t <= geom.duration) {
         audio.currentTime = t;
-        audio.play();
+        audio.play().catch(function (error) { console.warn('Audio playback:', error); });
       }
     });
   });
 })();
+
+/* ---- Saved QA outputs for the selected MMAU-Pro and AudioMarathon cases ---- */
+(function(){
+  var answers = {
+    'video324': {
+      audiohelix: { text: 'C', correct: true },
+      naiverag: { text: 'A', correct: false },
+      choices: {
+        A: 'Remove the door seal completely, scrub it by hand with thick bleach and a green pad, then submerge the seal overnight in a strong bleach solution before refitting it to the drum.',
+        B: 'Apply a Killrock or formic-acid descaler directly onto the inner glass and drum, scrub thoroughly with a scouring pad during a short hot wash, and repeat periodically.',
+        C: 'Load the drum with old rags, add two or three dishwasher tablets and a squidge of bleach, then run a boil wash without pre-wash and optionally let it soak.',
+        D: 'Take off the soap drawer and top hose, soak the sump hose and anti-siphon ball in bleach for an hour or two, and then refit the hoses.'
+      }
+    },
+    'video84': {
+      audiohelix: { text: 'D', correct: true },
+      naiverag: { text: 'A', correct: false },
+      choices: {
+        A: 'The same steady, neutral electronic and rotor ambience continues throughout the drone and epilogue scenes, with no significant musical shift.',
+        B: 'A dark, ominous orchestral score starts during the first test, becomes more aggressive over urban air mobility, and continues unchanged into the epilogue.',
+        C: 'A gentle ambient orchestral bed opens the test, silence follows during the urban-air-mobility discussion, and intense suspense music begins only in the closing montage.',
+        D: 'Mostly neutral technical sounds accompany the test, futuristic inspirational orchestral music enters with urban air mobility, then a dramatic suspenseful cue gives way to calmer ambient orchestral music in the epilogue.'
+      }
+    },
+    'video448': {
+      audiohelix: { text: 'A', correct: true },
+      naiverag: { text: 'D', correct: false },
+      choices: {
+        A: 'It starts as an upbeat but slightly melancholic electronic track with a clear female vocal sample at the rice terraces, shifts to calmer ambient instrumental music with gentle female vocals at the Luwak coffee plantation, and returns to a more straightforward upbeat electronic track during the tasting and temple explanation.',
+        B: 'It begins with calm ambient instrumental music, intensifies into a heavy fast electronic track with prominent female vocals, and settles into a slow melancholic ambient piece without vocals.',
+        C: 'It opens with traditional-sounding ambient music without vocals, changes to rhythmic percussion and chanting, and concludes with soft piano-only music.',
+        D: 'It is consistently an upbeat electronic track with the same prominent female vocal sample throughout, without a noticeable change in mood or instrumentation.'
+      }
+    },
+    'video542': {
+      audiohelix: { text: 'D', correct: true },
+      naiverag: { text: 'A', correct: false },
+      choices: {
+        A: 'She measures about 19–20 feet of cotton twine three times to total roughly 60 feet, then wraps each strand individually around the wreath frame.',
+        B: 'She does not pre-measure the cotton twine, instead wrapping it straight from the spool around the wreath frame and cutting it only at the end.',
+        C: 'She measures one 60-foot length, keeps it as a single strand without folding, and begins weaving it immediately onto the wreath frame.',
+        D: 'She measures one 70–76-foot length, pre-cuts it, folds it in half to make it thicker, then wraps the doubled strand around wooden blocks before weaving it onto the wreath frame with hot glue.'
+      }
+    },
+    '7db57216': {
+      audiohelix: { text: 'Piano', correct: true },
+      naiverag: { text: 'Guitar', correct: false }
+    },
+    '469066a5': {
+      audiohelix: { text: '1', correct: true },
+      naiverag: { text: '0', correct: false }
+    },
+    '9cfb20d6': {
+      audiohelix: { text: 'Piano', correct: true },
+      naiverag: { text: 'Electric guitar', correct: false }
+    },
+    'gtzan-0119': {
+      audiohelix: { text: 'Rock', correct: true },
+      naiverag: { text: 'Rock', correct: true }
+    },
+    'race-0648': {
+      audiohelix: { text: 'I would definitely treasure all the small love from father', correct: true },
+      naiverag: { text: 'I couldn\'t understand Father\'s love unless he expressed it to me', correct: false }
+    },
+    'tau-0258': {
+      audiohelix: { text: 'Traveling by an underground metro', correct: true },
+      naiverag: { text: 'Traveling by a tram', correct: false }
+    }
+  };
+  function answerBlock(label, answer, choices) {
+    var block = document.createElement('div');
+    block.className = 'model-answer';
+    var heading = document.createElement('div');
+    heading.className = 'model-answer-label';
+    var name = document.createElement('span');
+    name.textContent = label;
+    var status = document.createElement('span');
+    status.className = 'answer-status ' + (answer.correct ? 'correct' : 'incorrect');
+    status.textContent = answer.correct ? 'Correct' : 'Incorrect';
+    heading.append(name, status);
+    var response = document.createElement('p');
+    response.textContent = choices && choices[answer.text] ? answer.text + ' — ' + choices[answer.text] : answer.text;
+    block.append(heading, response);
+    return block;
+  }
+  document.querySelectorAll('.comparison-card[data-answers]').forEach(function (card) {
+    var answer = answers[card.dataset.answers];
+    if (!answer) return;
+    var cardWrap = document.createElement('div');
+    cardWrap.className = 'answer-card';
+    cardWrap.setAttribute('aria-label', 'QA model outputs');
+    cardWrap.append(
+      answerBlock('AudioHelix answer', answer.audiohelix, answer.choices),
+      answerBlock('NaiveRAG answer', answer.naiverag, answer.choices)
+    );
+    if (answer.choices) {
+      var options = document.createElement('details');
+      options.className = 'answer-options';
+      options.open = true;
+      var summary = document.createElement('summary');
+      summary.textContent = 'Answer choices';
+      var choiceList = document.createElement('div');
+      choiceList.className = 'answer-choice-list';
+      Object.keys(answer.choices).forEach(function (letter) {
+        var choice = document.createElement('p');
+        choice.className = 'answer-choice';
+        var choiceLabel = document.createElement('b');
+        choiceLabel.textContent = letter + '. ';
+        choice.append(choiceLabel, document.createTextNode(answer.choices[letter]));
+        choiceList.appendChild(choice);
+      });
+      options.append(summary, choiceList);
+      cardWrap.appendChild(options);
+    }
+    var audio = card.querySelector('.audio-row');
+    (audio || card.lastElementChild).insertAdjacentElement('beforebegin', cardWrap);
+  });
+  var traceHeading = Array.from(document.querySelectorAll('.benchmark-heading')).find(function (heading) {
+    return heading.textContent.trim() === 'TraceAV-Bench';
+  });
+  if (traceHeading) {
+    var traceCards = [];
+    var cursor = traceHeading.nextElementSibling;
+    while (cursor && !cursor.classList.contains('benchmark-heading')) {
+      if (cursor.matches('.comparison-card[data-answers^="video"]')) traceCards.push(cursor);
+      cursor = cursor.nextElementSibling;
+    }
+    traceCards.sort(function (left, right) {
+      function rank(card) {
+        var result = answers[card.dataset.answers];
+        if (result.audiohelix.correct && !result.naiverag.correct) return 0;
+        if (!result.audiohelix.correct && !result.naiverag.correct) return 1;
+        return 2;
+      }
+      return rank(left) - rank(right);
+    });
+    var nextHeading = cursor;
+    traceCards.forEach(function (card) { card.parentNode.insertBefore(card, nextHeading); });
+  }
+})();
+
+/* ---- Textual information for every source chunk ---- */
+(function(){
+  function stamp(seconds) {
+    seconds = Math.round(seconds);
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+  fetch('static/data/chunk-text.json').then(function (response) {
+    if (!response.ok) throw new Error('chunk text unavailable');
+    return response.json();
+  }).then(function (allChunks) {
+    document.querySelectorAll('.evidence-card[data-chunks]').forEach(function (card) {
+      var chunks = allChunks[card.dataset.chunks];
+      if (!chunks) return;
+      card.replaceChildren();
+      var title = document.createElement('b');
+      title.textContent = 'Textual information of each chunk';
+      card.appendChild(title);
+      var selector = document.createElement('div');
+      selector.className = 'chunk-selector';
+      var panel = document.createElement('div');
+      panel.className = 'chunk-text-panel';
+      card.append(selector, panel);
+      function showChunk(chunk, button) {
+        panel.replaceChildren();
+        var meta = document.createElement('p');
+        var methods = [];
+        if (chunk.audiohelix) methods.push('AudioHelix–' + chunk.audiohelix);
+        if (chunk.naiverag) methods.push('NaiveRAG–' + chunk.naiverag);
+        meta.textContent = chunk.label + ' · ' + stamp(chunk.start) + '–' + stamp(chunk.end) + (methods.length ? ' · # of retrieved units: ' + methods.join(' / ') : ' · not retrieved');
+        var caption = document.createElement('p');
+        caption.innerHTML = '<b>Caption.</b> ';
+        caption.append(document.createTextNode(chunk.caption || '(unavailable)'));
+        var transcription = document.createElement('p');
+        transcription.className = 'transcription';
+        transcription.innerHTML = '<b>Transcription.</b> ';
+        transcription.append(document.createTextNode(chunk.transcription || '(unavailable)'));
+        panel.append(meta, caption, transcription);
+        selector.querySelectorAll('button').forEach(function (item) { item.classList.toggle('is-active', item === button); });
+      }
+      chunks.forEach(function (chunk) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = chunk.label;
+        button.addEventListener('click', function () { showChunk(chunk, button); });
+        selector.appendChild(button);
+      });
+      if (chunks.length) showChunk(chunks[0], selector.firstElementChild);
+    });
+  }).catch(function (error) { console.warn('Chunk text loading failed:', error); });
+})();
+
+/* ---- Audio <-> retrieval visualization sync for comparison cards ---- */
+(function(){
+  document.querySelectorAll('.comparison-card').forEach(function (card) {
+    var audio = card.querySelector('audio');
+    var visuals = Array.from(card.querySelectorAll('.comparison-overview, .comparison-visual a'));
+    if (!audio || !visuals.length) return;
+    var left = .08;
+    var right = .98;
+    var audioRow = audio.closest('.audio-row');
+    var visualBlock = card.querySelector('.comparison-visuals, .comparison-overview');
+    if (audioRow && visualBlock) visualBlock.insertAdjacentElement('afterend', audioRow);
+    visuals.forEach(function (visual) {
+      var playhead = document.createElement('div');
+      playhead.className = 'sync-playhead';
+      playhead.style.left = (left * 100) + '%';
+      visual.appendChild(playhead);
+      visual._playhead = playhead;
+      visual.addEventListener('click', function (event) {
+        event.preventDefault();
+        var rect = visual.getBoundingClientRect();
+        var relativeX = (event.clientX - rect.left) / rect.width;
+        var fraction = (relativeX - left) / (right - left);
+        if (fraction < 0 || fraction > 1) return;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = fraction * audio.duration;
+        } else {
+          audio._pendingSeekFraction = fraction;
+        }
+        audio.play().catch(function (error) { console.warn('Audio playback:', error); });
+      });
+    });
+    function updatePlayhead(time) {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      var fraction = left + Math.min(Math.max(time / audio.duration, 0), 1) * (right - left);
+      visuals.forEach(function (visual) { visual._playhead.style.left = (fraction * 100) + '%'; });
+    }
+    audio.addEventListener('loadedmetadata', function () {
+      if (typeof audio._pendingSeekFraction === 'number' && Number.isFinite(audio.duration)) {
+        audio.currentTime = audio._pendingSeekFraction * audio.duration;
+        delete audio._pendingSeekFraction;
+      }
+      updatePlayhead(audio.currentTime);
+    });
+    audio.addEventListener('timeupdate', function () { updatePlayhead(audio.currentTime); });
+  });
+})();
+
+/* ---- One comparison at a time, with dot navigation per benchmark ---- */
+(function(){
+  document.querySelectorAll('.benchmark-heading').forEach(function (heading) {
+    var cards = [];
+    var cursor = heading.nextElementSibling;
+    while (cursor && !cursor.classList.contains('benchmark-heading')) {
+      var next = cursor.nextElementSibling;
+      if (cursor.classList.contains('comparison-card')) cards.push(cursor);
+      cursor = next;
+    }
+    if (!cards.length) return;
+
+    var carousel = document.createElement('div');
+    carousel.className = 'comparison-carousel';
+    carousel.setAttribute('role', 'region');
+    carousel.setAttribute('aria-label', heading.textContent.trim() + ' examples');
+    var track = document.createElement('div');
+    track.className = 'carousel-track';
+    cards[0].parentNode.insertBefore(carousel, cards[0]);
+    carousel.appendChild(track);
+    cards.forEach(function (card) { track.appendChild(card); });
+
+    var controls = document.createElement('div');
+    controls.className = 'carousel-controls';
+    var previous = document.createElement('button');
+    previous.type = 'button';
+    previous.className = 'carousel-nav';
+    previous.textContent = '‹';
+    previous.setAttribute('aria-label', 'Previous example');
+    var dots = document.createElement('div');
+    dots.className = 'carousel-dots';
+    var following = document.createElement('button');
+    following.type = 'button';
+    following.className = 'carousel-nav';
+    following.textContent = '›';
+    following.setAttribute('aria-label', 'Next example');
+    controls.append(previous, dots, following);
+    carousel.appendChild(controls);
+
+    var index = 0;
+    var dotButtons = cards.map(function (_, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', 'Show example ' + (i + 1));
+      dot.addEventListener('click', function () { show(i); });
+      dots.appendChild(dot);
+      return dot;
+    });
+    function show(nextIndex) {
+      index = (nextIndex + cards.length) % cards.length;
+      var activeCard = cards[index];
+      cards.forEach(function (card) {
+        card.classList.toggle('is-open', card === activeCard);
+        if (card !== activeCard) card.querySelectorAll('audio').forEach(function (audio) { audio.pause(); });
+      });
+      activeCard.querySelectorAll('img[data-src]').forEach(function (image) {
+        var url = image.dataset.src;
+        image.loading = 'eager';
+        image.decoding = 'async';
+        image.onload = function () { image.removeAttribute('data-src'); };
+        image.onerror = function () {
+          console.error('Image loading failed:', url);
+          image.removeAttribute('src');
+        };
+        if (image.getAttribute('src') !== url) image.src = url;
+      });
+      dotButtons.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+    }
+    previous.addEventListener('click', function () { show(index - 1); });
+    following.addEventListener('click', function () { show(index + 1); });
+    if ('IntersectionObserver' in window) {
+      cards[0].classList.add('is-open');
+      dotButtons[0].classList.add('is-active');
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          observer.disconnect();
+          show(index);
+        }
+      }, { rootMargin: '400px' });
+      observer.observe(carousel);
+    } else { show(0); }
+  });
+})();
 </script>
+</body>
 </html>
