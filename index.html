@@ -321,7 +321,6 @@ footer a { color: var(--text-dim); }
   letter-spacing: .04em; text-transform: uppercase;
   color: var(--text-dim); margin: 0 0 10px;
 }
-.example-sep { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 .spectro-wrap {
   position: relative;
   border: 1px solid var(--border);
@@ -590,12 +589,12 @@ footer a { color: var(--text-dim); }
 .carousel-track {
   display: block;
 }
-.carousel-track .comparison-card {
+.carousel-track > :is(.comparison-card, .retrieval-example) {
   display: none;
   margin: 0;
   min-width: 0;
 }
-.carousel-track .comparison-card.is-open { display: block; }
+.carousel-track > :is(.comparison-card, .retrieval-example).is-open { display: block; }
 .carousel-controls {
   display: flex;
   align-items: center;
@@ -700,9 +699,9 @@ section[id] {
     <nav class="section-nav" aria-label="Page navigation">
       <a href="#abstract">Abstract</a>
       <span>/</span>
-      <a href="#overall-qa">QA Examples</a>
+      <a href="#overall-qa">Qualitative Examples</a>
       <span>/</span>
-      <a href="#retrieval-comparison">Retrieval Comparisons</a>
+      <a href="#retrieval-comparison">NaïveRAG vs. AudioHelix</a>
   </nav>
   </div>
 </header>
@@ -722,7 +721,7 @@ section[id] {
 
 <section id="overall-qa">
   <div class="container-wide">
-    <h2>QA Examples</h2>
+    <h2>Qualitative Examples (TraceAV-Bench)</h2>
     <p class="centered spec-caption" style="color:var(--text-dim);">
       Mel spectrogram of the full original audio. Blue bands are gold evidence; green ticks are AudioHelix's retrieved 5&nbsp;s units.<br>Play the audio or click the spectrogram to seek.
     </p>
@@ -774,8 +773,6 @@ section[id] {
       </div>
     </div>
 
-    <hr class="example-sep">
-
     <div class="retrieval-example">
       <h3 class="example-label">video339</h3>
       <div class="spectro-wrap" data-video="video339" data-left="0.11" data-right="0.997" data-top="0.03" data-bottom="0.85" data-duration="1838.2135">
@@ -822,8 +819,6 @@ section[id] {
         </div>
       </div>
     </div>
-
-    <hr class="example-sep">
 
     <div class="retrieval-example">
       <h3 class="example-label">video364</h3>
@@ -878,11 +873,10 @@ section[id] {
 
 <section id="retrieval-comparison">
   <div class="container-wide">
-    <h2>Retrieval Comparisons</h2>
-    <p class="benchmark-intro">Each figure contrasts AudioHelix retrieval with NaiveRAG over the full recording. The accompanying evidence cards surface the textual cue that supports the answer.</p>
+    <h2>NaïveRAG vs. AudioHelix</h2>
 
     <h3 class="benchmark-heading">TraceAV-Bench</h3>
-    <p class="benchmark-intro">Blue indicates gold evidence, green indicates AudioHelix retrieval, and coral indicates NaiveRAG retrieval.</p>
+    <p class="benchmark-intro">Blue indicates gold evidence, green indicates AudioHelix retrieval, and coral indicates NaïveRAG retrieval.</p>
 
     <article class="comparison-card" data-answers="video84">
       <span class="benchmark-tag">TraceAV-Bench · video84</span>
@@ -919,7 +913,7 @@ section[id] {
     <h3 class="benchmark-heading">MMAU-Pro</h3>
     <p class="benchmark-intro">
       Green indicates segments retrieved by AudioHelix,
-      while pink indicates those retrieved by NaiveRAG.
+      while pink indicates those retrieved by NaïveRAG.
       Click on each chunk to view its caption and transcription.
   </p>
     <article class="comparison-card" data-answers="469066a5">
@@ -961,7 +955,7 @@ section[id] {
     <h3 class="benchmark-heading">AudioMarathon</h3>
     <p class="benchmark-intro">
       Green indicates segments retrieved by AudioHelix,
-      while pink indicates those retrieved by NaiveRAG.
+      while pink indicates those retrieved by NaïveRAG.
       Click on each chunk to view its caption and transcription.
   </p>
     <article class="comparison-card" data-answers="race-0648">
@@ -1139,7 +1133,7 @@ section[id] {
     cardWrap.setAttribute('aria-label', 'QA model outputs');
     cardWrap.append(
       answerBlock('AudioHelix answer', answer.audiohelix, answer.choices),
-      answerBlock('NaiveRAG answer', answer.naiverag, answer.choices)
+      answerBlock('NaïveRAG answer', answer.naiverag, answer.choices)
     );
     if (answer.choices) {
       var options = document.createElement('details');
@@ -1215,7 +1209,7 @@ section[id] {
         var meta = document.createElement('p');
         var methods = [];
         if (chunk.audiohelix) methods.push('AudioHelix–' + chunk.audiohelix);
-        if (chunk.naiverag) methods.push('NaiveRAG–' + chunk.naiverag);
+        if (chunk.naiverag) methods.push('NaïveRAG–' + chunk.naiverag);
         meta.textContent = chunk.label + ' · ' + stamp(chunk.start) + '–' + stamp(chunk.end) + (methods.length ? ' · # of retrieved units: ' + methods.join(' / ') : ' · not retrieved');
         var caption = document.createElement('p');
         caption.innerHTML = '<b>Caption.</b> ';
@@ -1286,22 +1280,15 @@ section[id] {
   });
 })();
 
-/* ---- One comparison at a time, with dot navigation per benchmark ---- */
+/* ---- One example at a time, with arrow and dot navigation ---- */
 (function(){
-  document.querySelectorAll('.benchmark-heading').forEach(function (heading) {
-    var cards = [];
-    var cursor = heading.nextElementSibling;
-    while (cursor && !cursor.classList.contains('benchmark-heading')) {
-      var next = cursor.nextElementSibling;
-      if (cursor.classList.contains('comparison-card')) cards.push(cursor);
-      cursor = next;
-    }
+  function mountCarousel(cards, label) {
     if (!cards.length) return;
 
     var carousel = document.createElement('div');
     carousel.className = 'comparison-carousel';
     carousel.setAttribute('role', 'region');
-    carousel.setAttribute('aria-label', heading.textContent.trim() + ' examples');
+    carousel.setAttribute('aria-label', label);
     var track = document.createElement('div');
     track.className = 'carousel-track';
     cards[0].parentNode.insertBefore(carousel, cards[0]);
@@ -1363,6 +1350,7 @@ section[id] {
     if ('IntersectionObserver' in window) {
       cards[0].classList.add('is-open');
       dotButtons[0].classList.add('is-active');
+      dotButtons[0].setAttribute('aria-current', 'true');
       var observer = new IntersectionObserver(function (entries) {
         if (entries.some(function (entry) { return entry.isIntersecting; })) {
           observer.disconnect();
@@ -1371,6 +1359,19 @@ section[id] {
       }, { rootMargin: '400px' });
       observer.observe(carousel);
     } else { show(0); }
+  }
+
+  mountCarousel(Array.from(document.querySelectorAll('#overall-qa .retrieval-example')),
+                'Qualitative Examples (TraceAV-Bench)');
+
+  document.querySelectorAll('#retrieval-comparison .benchmark-heading').forEach(function (heading) {
+    var cards = [];
+    var cursor = heading.nextElementSibling;
+    while (cursor && !cursor.classList.contains('benchmark-heading')) {
+      if (cursor.classList.contains('comparison-card')) cards.push(cursor);
+      cursor = cursor.nextElementSibling;
+    }
+    mountCarousel(cards, heading.textContent.trim() + ' examples');
   });
 })();
 </script>
